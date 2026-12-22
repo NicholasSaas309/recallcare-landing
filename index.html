@@ -219,13 +219,12 @@ h2{font-size:clamp(1.8rem,4vw,2.8rem);}
 .foot a.inl{color:#b9c6d6;text-decoration:underline;}
 
 /* FLOAT + SCROLL REVEAL */
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-.floaty{animation:floaty 6s ease-in-out infinite;}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .75s ease, transform .75s cubic-bezier(.2,.75,.25,1);}
-.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.75,.25,1);}
-.reveal-right{opacity:0;transform:translateX(50px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.75,.25,1);}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-24px)}}
+.floaty{animation:floaty 5s ease-in-out infinite;will-change:transform;}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .7s ease, transform .85s cubic-bezier(.2,.75,.25,1);}
+.reveal-left{opacity:0;transform:translateX(-64px);transition:opacity .7s ease, transform .85s cubic-bezier(.2,.75,.25,1);}
+.reveal-right{opacity:0;transform:translateX(64px);transition:opacity .7s ease, transform .85s cubic-bezier(.2,.75,.25,1);}
 .reveal.in,.reveal-left.in,.reveal-right.in{opacity:1;transform:none;}
-@media(prefers-reduced-motion:reduce){.floaty{animation:none;}.reveal,.reveal-left,.reveal-right{transition:none;}}
 </style>
 <noscript><style>.reveal,.reveal-left,.reveal-right{opacity:1!important;transform:none!important;}</style></noscript>
 </head>
@@ -480,9 +479,11 @@ h2{font-size:clamp(1.8rem,4vw,2.8rem);}
       if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+          // Replay the slide-in every time a section enters the viewport while scrolling.
+          if (en.isIntersecting) { en.target.classList.add('in'); }
+          else { en.target.classList.remove('in'); }
         });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
       els.forEach(function (e) { io.observe(e); });
     })();
 
